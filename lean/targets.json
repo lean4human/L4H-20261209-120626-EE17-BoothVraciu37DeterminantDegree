@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120626-EE17-BoothVraciu37DeterminantDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\delta=L-K$. For each fixed $\\varepsilon\\in\\{0,1\\}$ and every triple satisfying the assumptions below, is the degree of the determinant polynomial given by the following equality?\n\n$$\n\\deg_t\\!\\bigl(\\det A^{(\\varepsilon)}(t)\\bigr)\n= L^2-a_3\\delta+\\max\\{0,\\delta-K+2a_3-3\\}.\n$$",
+          "title": "Booth–Vraciu Conjecture 3.7 on the Degree of a Determinant Polynomial",
+          "value": "An exact degree bounds the number of roots of each determinant polynomial, which detect failures of the weak Lefschetz property at the integer parameters with the chosen parity in the range of the paper's construction."
+        },
+        "zh": {
+          "statement": "令 $\\delta=L-K$。对每个固定的 $\\varepsilon\\in\\{0,1\\}$ 和每个满足下列假设的三元组，行列式多项式的次数是否满足下式？\n\n$$\n\\deg_t\\!\\bigl(\\det A^{(\\varepsilon)}(t)\\bigr)\n= L^2-a_3\\delta+\\max\\{0,\\delta-K+2a_3-3\\}.\n$$",
+          "title": "Booth–Vraciu 猜想 3.7：行列式多项式的次数",
+          "value": "准确的次数可给出每个行列式多项式的根数上界。在原文矩阵构造适用的范围内，指定奇偶性的整数根对应弱 Lefschetz 性质的失效。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthew Davidson Booth",
+          "Adela Vraciu"
+        ],
+        "locator": "§3, p. 20, Conjecture 3.7. The domain is equation (12) on p. 8. The matrix is defined by equations (10) and (11) on p. 7, and the binomial convention is on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Booth and Vraciu prove nonvanishing under (12) in Theorem 3.1 and the case a₃ = 1 of the formula in Corollary 4.5. The TrureTuring project registers a refutation at (K,L,a₃,ε) = (5,10,5,0) in the cited Lean declaration.",
+        "revision": "f252bfb019b112593f0563ef19864f47e5354152",
+        "sha256": "d82dc46d675846e8835e2ef8231ab3d551783dbb0901847b41403f12d867fb70"
+      },
+      "state": "preparing",
+      "target_digest": "3b5f5f422b6f9d17a3910b00071860332e6045b4fd30f649505b70d5f0a114fb"
+    }
+  }
 }
