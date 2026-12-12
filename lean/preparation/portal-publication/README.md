@@ -38,3 +38,22 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     
     Here $t$ is the indeterminate and $\varepsilon$ is fixed in the polynomial. All coefficients are rational and their images in every characteristic-zero field have the same zero or nonzero status, so the degree may be computed over $\mathbb Q$.
+
+## Source attribution
+
+Authors: Matthew Davidson Booth, Adela Vraciu
+
+Location: §3, p. 20, Conjecture 3.7. The domain is equation (12) on p. 8. The matrix is defined by equations (10) and (11) on p. 7, and the binomial convention is on p. 3.
+
+Booth and Vraciu prove nonvanishing across the full parameter range and prove the predicted degree when the third parameter is one. Trureturing certifies a counterexample with first and third parameters five, middle parameter ten, and even parity.
+
+Previous manuscript commit: `f252bfb019b112593f0563ef19864f47e5354152`
+
+## 中文题面
+
+令 $\delta=L-K$。对每个固定的 $\varepsilon\in\{0,1\}$ 和每个满足下列假设的三元组，行列式多项式的次数是否满足下式？
+
+$$
+\deg_t\!\bigl(\det A^{(\varepsilon)}(t)\bigr)
+= L^2-a_3\delta+\max\{0,\delta-K+2a_3-3\}.
+$$
