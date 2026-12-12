@@ -24,6 +24,30 @@
           "value": "准确的次数可给出每个行列式多项式的根数上界。在原文矩阵构造适用的范围内，指定奇偶性的整数根对应弱 Lefschetz 性质的失效。"
         }
       },
+      "review": {
+        "boundary_cases": "Both parameter endpoints and both fixed parity values are included. The right block starts at offset zero. Negative binomial indices give zero and index zero gives one.",
+        "correspondence": {
+          "conclusion": "The degree equals the square of the middle parameter minus the third parameter times the difference, plus the maximum of zero and the signed correction.",
+          "correspondence": "The original integer domain is encoded by naturals with the same bounds. Signed intermediate indices, rational coefficients and the theorem of nonvanishing preserve the ordinary degree computation.",
+          "definitions": "The generalized binomial uses a descending product divided by the factorial. The four matrix blocks and their one-based coordinates reproduce equations ten and eleven.",
+          "hypotheses": "The first and third parameters are positive, the middle parameter is between their sum and twice the first, and the fixed parity is zero or one.",
+          "reviewer": "site-review-U1993psuErmap09XkT1RgLoYSEW01bLwHz5kT2Iu3SM",
+          "scope": "The target is the authors’ full Conjecture Three point Seven on equation twelve. The separately published one-parameter case and the cited counterexample have their own credit.",
+          "source_statement": "Conjecture Three point Seven in the versioned paper proposes the exact degree of the fixed-parity determinant for every triple in the range of equation twelve."
+        },
+        "dependencies": "The target uses Mathlib matrix determinants and descending Pochhammer polynomials. The ordinary degree interpretation uses the source nonvanishing theorem and injectivity of rational coefficient extension.",
+        "domains": "Natural parameters satisfying the four guards represent the positive integer triples. Signed offsets and generalized binomial lower indices are integers. The determinant is a rational polynomial.",
+        "evidence": {
+          "audit_sha256": "1e13a3f875b15b0129c18b81ceed2e8fbd6323902ece573005268cf052e1cbc2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7847278fe33b89c187b505a439641c3318d817902954095d24e303afcf478e5"
+        },
+        "nonvacuity": "The first and third parameters five and middle parameter ten satisfy both inclusive bounds at equality, with either allowed fixed parity. Theorem Three point One proves the polynomial is nonzero.",
+        "preparer": "site-publication-74f38b18728d13769933894cbe38873cb65001df",
+        "reviewer": "site-review-U1993psuErmap09XkT1RgLoYSEW01bLwHz5kT2Iu3SM",
+        "source_sha256": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977",
+        "target_digest": "3b5f5f422b6f9d17a3910b00071860332e6045b4fd30f649505b70d5f0a114fb"
+      },
       "source": {
         "authors": [
           "Matthew Davidson Booth",
@@ -35,7 +59,7 @@
         "revision": "74f38b18728d13769933894cbe38873cb65001df",
         "sha256": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b5f5f422b6f9d17a3910b00071860332e6045b4fd30f649505b70d5f0a114fb"
     }
   }

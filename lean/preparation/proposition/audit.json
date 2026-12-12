@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequalities include equality on either side, including a triple where both bounds coincide.",
+      "clause": "integer-domain",
+      "conclusion": "Every triple in equation twelve is therefore in the scope of the determinant degree equality.",
+      "definitions": "The positive integer parameters embed bijectively into the natural parameters satisfying the Lean inequalities.",
+      "dependencies": "Natural addition and order encode equation twelve, and the matrix offsets separately use signed integers.",
+      "hypotheses": "The four parameter inequalities reproduce both positivity requirements and the inclusive lower and upper bounds on L.",
+      "nonvacuity": "The triple with first and third parameters five and middle parameter ten satisfies all four inequalities.",
+      "quantifiers": "The quantifier covers every admissible integer triple and every permitted fixed parity.",
+      "scope_and_credit": "Booth and Vraciu set the other two exponents aside when introducing this domain in section three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the empty product and factorial are one. Negative indices are tested before conversion to naturals.",
+      "clause": "binomial-and-coefficients",
+      "conclusion": "The two branches give the generalized binomial polynomial at all lower indices and preserve the intended coefficients.",
+      "definitions": "The descending Pochhammer polynomial composed with the input and multiplied by the inverse factorial is the stated falling product.",
+      "dependencies": "The Pochhammer polynomial, composition and rational constant embedding come from Mathlib.",
+      "hypotheses": "The field has characteristic zero, so natural factorials are invertible and the canonical rational map is injective.",
+      "nonvacuity": "The indices zero and negative one occur among the permitted left entries, for example with first parameter five and middle parameter ten.",
+      "quantifiers": "The convention applies to every polynomial input and every signed lower index used in a matrix entry.",
+      "scope_and_credit": "The paper fixes the characteristic and binomial conventions on page three. Lean represents the coefficients over the rationals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-block offset is zero in its first column and reaches the third parameter minus one in its last column.",
+      "clause": "matrix-indexing",
+      "conclusion": "The resulting row count, column count and offset agree with the indexing of equations ten and eleven.",
+      "definitions": "Adding one to the finite index value gives exactly the paper’s one-based coordinates.",
+      "dependencies": "The signed row, column and offset coordinates are computed before the four entry branches.",
+      "hypotheses": "The strict column cutoff ensures that the right-block offset has value between zero and the third parameter minus one.",
+      "nonvacuity": "The bounds make both column blocks nonempty. The right block contains exactly the positive third parameter many columns.",
+      "quantifiers": "For each parameter triple and fixed parity, two finite index types enumerate all rows and columns.",
+      "scope_and_credit": "This is the full square matrix used by Booth and Vraciu in their degree conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The row at L is upper, the row at L plus one is lower, and the column at the cutoff still uses the left rule.",
+      "clause": "left-columns",
+      "conclusion": "Both left entries evaluate the generalized binomial polynomial at the indeterminate with their respective signed lower indices.",
+      "definitions": "In the upper half the binomial index is row minus column plus the first parameter. In the lower half it is column minus row plus the parameter difference.",
+      "dependencies": "The branches use the signed lower-index convention above and the Mathlib polynomial indeterminate.",
+      "hypotheses": "The row comparison at L and the column comparison at the cutoff choose the same branches as equation ten.",
+      "nonvacuity": "For the legal triple with first and third parameters five and middle parameter ten, both halves and the cutoff column occur.",
+      "quantifiers": "Both row cases apply to every column up through the inclusive left column cutoff.",
+      "scope_and_credit": "Both branches are the entries in equation ten. The parity is absent from these entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first right column the offset vanishes. For third parameter one the binomial polynomial equals one.",
+      "clause": "upper-right",
+      "conclusion": "The parity test gives the power of minus one and multiplies the binomial polynomial of order one less than the third parameter.",
+      "definitions": "The exponent adds the row to the parameter difference and subtracts the column offset. The input adds the same shift as the paper to the indeterminate.",
+      "dependencies": "The signed shift is coerced into a rational constant and added to the polynomial indeterminate.",
+      "hypotheses": "The branch conditions are the strict right-column bound and the inclusive upper-row bound.",
+      "nonvacuity": "The first right column and the first row supply a valid instance for every legal parameter triple.",
+      "quantifiers": "This branch covers all upper rows and every column strictly to the right of the left block.",
+      "scope_and_credit": "This reproduces the upper half of equation eleven for the original matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first lower row and the final row use the same branch. The final right column has the maximal offset.",
+      "clause": "lower-right",
+      "conclusion": "The entry is a constant polynomial with the paper’s parity-dependent sign and its specified binomial order.",
+      "definitions": "The exponent is row minus the first parameter minus the offset plus parity. The upper binomial argument is a signed integer constant.",
+      "dependencies": "The rational constant embedding and integer modulo two implement the entry with no evaluation of the indeterminate.",
+      "hypotheses": "The lower-row and right-column comparisons are strict exactly where equation eleven requires them.",
+      "nonvacuity": "Both lower-right positions and both parity inputs exist for each legal parameter triple.",
+      "quantifiers": "This branch applies to every lower row and every right column at each allowed fixed parity.",
+      "scope_and_credit": "This is the bottom half of equation eleven. The parity contribution belongs only to its sign.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two endpoint parity values are both included. Integer evaluation restrictions apply to the weak Lefschetz specialization.",
+      "clause": "fixed-parity",
+      "conclusion": "The degree is taken for each fixed choice over the entire polynomial, including its formal coefficients.",
+      "definitions": "The parity is an argument to the fixed polynomial matrix, while the polynomial variable remains an indeterminate.",
+      "dependencies": "The matrix depends on parity only through the lower-right sign. The proof of refutation uses the zero choice.",
+      "hypotheses": "The only parity guard in the degree claim is membership in the two allowed values.",
+      "nonvacuity": "For any legal triple one can instantiate the claim separately with zero and with one.",
+      "quantifiers": "The natural parity parameter ranging up to one gives exactly the two choices before taking any polynomial degree.",
+      "scope_and_credit": "The degree conjecture follows the fixed-value construction in section two and the convention stated again in Theorem Three point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem Three point One guarantees a nonzero determinant on the whole domain. The natural polynomial degree then agrees with ordinary degree.",
+      "clause": "degree-equality",
+      "conclusion": "The proposed expression is positive on this domain, so its conversion to a natural preserves its value and the equality states the proposed exact degree.",
+      "definitions": "The auxiliary difference is computed over the integers. The proposed expression contains the nonnegative maximum with the same signed argument.",
+      "dependencies": "An injective rational coefficient map into a characteristic-zero field commutes with determinants and preserves support and degree.",
+      "hypotheses": "The source domain implies the third parameter is at most the auxiliary difference, which is at most the first parameter and strictly less than L.",
+      "nonvacuity": "At the certified admissible even-parity witness the expression evaluates to eighty-two, so the domain and the equation have a concrete test case.",
+      "quantifiers": "The equality is universally quantified over the full domain and both fixed choices of parity.",
+      "scope_and_credit": "Booth and Vraciu conjecture the universal equality and prove the third-parameter-one case. Trureturing certifies the negation of the universal statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7847278fe33b89c187b505a439641c3318d817902954095d24e303afcf478e5",
+  "repository": "lean4human/L4H-20261209-120626-EE17-BoothVraciu37DeterminantDegree",
+  "reviewer_operation": "site-review-U1993psuErmap09XkT1RgLoYSEW01bLwHz5kT2Iu3SM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited frozen statement covers every part of the original conjecture and its cited definitions. It includes the complete domain of equation twelve, the characteristic-zero and generalized binomial conventions, both fixed parities, the four blocks of equations ten and eleven, and the unmodified degree equality. Rational coefficients give the same degree in each characteristic-zero field. The source’s nonvanishing theorem supplies the ordinary degree interpretation.",
+  "source_digest": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977",
+  "target_id": "proposition"
+}
