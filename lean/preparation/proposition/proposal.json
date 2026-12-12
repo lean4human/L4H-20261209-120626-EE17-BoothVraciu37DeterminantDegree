@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$K,L,a_3$ are integers with $K,a_3\\ge 1$ and $K+a_3\\le L\\le 2K$.",
+      "id": "integer-domain",
+      "lean_fragment": "∀ K L a₃ ε : ℕ, 1 ≤ K → 1 ≤ a₃ → K + a₃ ≤ L → L ≤ 2 * K → ε ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work over a field $F$ of characteristic zero. For a polynomial argument $u$, put $B(u,k)=u(u-1)\\cdots(u-k+1)/k!$ for $k\\ge 0$, with $B(u,0)=1$, and put $B(u,k)=0$ for $k<0$.",
+      "id": "binomial-and-coefficients",
+      "lean_fragment": "private noncomputable def boothVraciuBinomial (p : ℚ[X]) (k : ℤ) : ℚ[X] :=\n  if k < 0 then 0\n  else (descPochhammer ℚ k.toNat).comp p * C ((k.toNat.factorial : ℚ)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the $2L\\times2L$ matrix $A^{(\\varepsilon)}(t)$, index the rows and columns from $1$ through $2L$. For $j>2L-a_3$ set $\\ell=j-(2L-a_3+1)$.",
+      "id": "matrix-indexing",
+      "lean_fragment": "noncomputable def BoothVraciu37.matrix (K L a₃ ε : ℕ) :\n    Matrix (Fin (2 * L)) (Fin (2 * L)) ℚ[X] :=\n  fun row col =>\n    let i : ℤ := (row.val : ℤ) + 1\n    let j : ℤ := (col.val : ℤ) + 1\n    let ell := j - (2 * (L : ℤ) - a₃ + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(t,i-j+K) & j\\le 2L-a_3,\\ i\\le L,\\\\\nB(t,j-i+L-K) & j\\le 2L-a_3,\\ i>L,\\\\",
+      "id": "left-columns",
+      "lean_fragment": "    if j ≤ 2 * (L : ℤ) - a₃ then\n      if i ≤ L then boothVraciuBinomial X (i - j + K)\n      else boothVraciuBinomial X (j - i + L - K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^{L-K+i-\\ell}B(t+L-i+\\ell,a_3-1) & j>2L-a_3,\\ i\\le L,\\\\",
+      "id": "upper-right",
+      "lean_fragment": "    else if i ≤ L then\n      (if ((L : ℤ) - K + i - ell) % 2 = 0 then 1 else -1) *\n        boothVraciuBinomial (X + C (((L : ℤ) - i + ell) : ℚ)) ((a₃ : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^{i-K-\\ell+\\varepsilon}B(2L-i+\\ell,a_3-1) & j>2L-a_3,\\ i>L .",
+      "id": "lower-right",
+      "lean_fragment": "    else\n      (if (i - K - ell + ε) % 2 = 0 then 1 else -1) *\n        boothVraciuBinomial (C ((2 * (L : ℤ) - i + ell) : ℚ)) ((a₃ : ℤ) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each fixed $\\varepsilon\\in\\{0,1\\}$ and every triple satisfying the assumptions below",
+      "id": "fixed-parity",
+      "lean_fragment": "L ≤ 2 * K → ε ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\delta=L-K$. For each fixed $\\varepsilon\\in\\{0,1\\}$ and every triple satisfying the assumptions below, is the degree of the determinant polynomial given by the following equality?\n\n$$\n\\deg_t\\!\\bigl(\\det A^{(\\varepsilon)}(t)\\bigr)\n= L^2-a_3\\delta+\\max\\{0,\\delta-K+2a_3-3\\}.\n$$",
+      "id": "degree-equality",
+      "lean_fragment": "def BoothVraciu37.predictedDegree (K L a₃ : ℕ) : ℕ :=\n  let δ : ℤ := (L : ℤ) - K\n  ((L : ℤ) ^ 2 - (a₃ : ℤ) * δ + max 0 (δ - K + 2 * a₃ - 3)).toNat\n\n/-- Booth and Vraciu, arXiv:2612.00554v1, Conjecture 3.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ K L a₃ ε : ℕ, 1 ≤ K → 1 ≤ a₃ → K + a₃ ≤ L → L ≤ 2 * K → ε ≤ 1 →\n    (BoothVraciu37.matrix K L a₃ ε).det.natDegree = BoothVraciu37.predictedDegree K L a₃",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74f38b18728d13769933894cbe38873cb65001df",
+  "reading": {
+    "en": {
+      "contribution": "The target states the conjectured universal equality for both fixed parities using exact rational coefficients. The cited refutation certifies an admissible even-parity case where the polynomial has degree at least eighty-three and the conjecture predicts eighty-two.",
+      "credit": "Matthew Davidson Booth and Adela Vraciu posed the conjecture, proved nonvanishing throughout its domain, and established the degree formula when the third parameter is one. Trureturing supplied the formal counterexample to the universal claim.",
+      "motivation": "An exact degree would bound the number of roots of each determinant polynomial. At the eligible integer parameters of the matching parity, determinant roots detect failure of the weak Lefschetz property in the construction of Booth and Vraciu.",
+      "statement": "Let $\\delta=L-K$. For each fixed $\\varepsilon\\in\\{0,1\\}$ and every triple satisfying the assumptions below, is the degree of the determinant polynomial given by the following equality?\n\n$$\n\\deg_t\\!\\bigl(\\det A^{(\\varepsilon)}(t)\\bigr)\n= L^2-a_3\\delta+\\max\\{0,\\delta-K+2a_3-3\\}.\n$$",
+      "title": "Booth–Vraciu Conjecture 3.7 on the Degree of a Determinant Polynomial"
+    },
+    "zh": {
+      "contribution": "形式化目标在有理数上陈述两个固定奇偶情形的全称次数等式。所引否证认证了一个符合全部假设的偶数情形，次数至少为八十三，猜想预测的次数是八十二。",
+      "credit": "马修·戴维森·布思和阿德拉·弗拉丘提出该猜想，证明整个参数范围内的行列式多项式非零，并证明第三个参数为一时的次数公式。Trureturing 提供了否证完整全称命题的形式化反例。",
+      "motivation": "准确的次数会为每个行列式多项式给出根数上界。在布思与弗拉丘的矩阵构造适用范围内，满足指定奇偶性的整数根对应弱勒夫谢茨性质的失效。",
+      "statement": "令 $\\delta=L-K$。对每个固定的 $\\varepsilon\\in\\{0,1\\}$ 和每个满足下列假设的三元组，行列式多项式的次数是否满足下式？\n\n$$\n\\deg_t\\!\\bigl(\\det A^{(\\varepsilon)}(t)\\bigr)\n= L^2-a_3\\delta+\\max\\{0,\\delta-K+2a_3-3\\}.\n$$",
+      "title": "Booth–Vraciu 猜想 3.7：行列式多项式的次数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120626-EE17-BoothVraciu37DeterminantDegree",
+  "review_scope": {
+    "boundary_cases": "Both parameter endpoints and both fixed parity values are included. The right block starts at offset zero. Negative binomial indices give zero and index zero gives one.",
+    "correspondence": {
+      "conclusion": "The degree equals the square of the middle parameter minus the third parameter times the difference, plus the maximum of zero and the signed correction.",
+      "correspondence": "The original integer domain is encoded by naturals with the same bounds. Signed intermediate indices, rational coefficients and the theorem of nonvanishing preserve the ordinary degree computation.",
+      "definitions": "The generalized binomial uses a descending product divided by the factorial. The four matrix blocks and their one-based coordinates reproduce equations ten and eleven.",
+      "hypotheses": "The first and third parameters are positive, the middle parameter is between their sum and twice the first, and the fixed parity is zero or one.",
+      "reviewer": "site-review-U1993psuErmap09XkT1RgLoYSEW01bLwHz5kT2Iu3SM",
+      "scope": "The target is the authors’ full Conjecture Three point Seven on equation twelve. The separately published one-parameter case and the cited counterexample have their own credit.",
+      "source_statement": "Conjecture Three point Seven in the versioned paper proposes the exact degree of the fixed-parity determinant for every triple in the range of equation twelve."
+    },
+    "dependencies": "The target uses Mathlib matrix determinants and descending Pochhammer polynomials. The ordinary degree interpretation uses the source nonvanishing theorem and injectivity of rational coefficient extension.",
+    "domains": "Natural parameters satisfying the four guards represent the positive integer triples. Signed offsets and generalized binomial lower indices are integers. The determinant is a rational polynomial.",
+    "nonvacuity": "The first and third parameters five and middle parameter ten satisfy both inclusive bounds at equality, with either allowed fixed parity. Theorem Three point One proves the polynomial is nonzero.",
+    "preparer": "site-publication-74f38b18728d13769933894cbe38873cb65001df",
+    "reviewer": "site-review-U1993psuErmap09XkT1RgLoYSEW01bLwHz5kT2Iu3SM",
+    "source_sha256": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977",
+    "target_digest": "3b5f5f422b6f9d17a3910b00071860332e6045b4fd30f649505b70d5f0a114fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Davidson Booth",
+      "Adela Vraciu"
+    ],
+    "locator": "§3, p. 20, Conjecture 3.7. The domain is equation (12) on p. 8. The matrix is defined by equations (10) and (11) on p. 7, and the binomial convention is on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Booth and Vraciu prove nonvanishing across the full parameter range and prove the predicted degree when the third parameter is one. Trureturing certifies a counterexample with first and third parameters five, middle parameter ten, and even parity.",
+    "revision": "74f38b18728d13769933894cbe38873cb65001df",
+    "sha256": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977"
+  },
+  "source_digest": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977",
+  "sources": {
+    "README.md": {
+      "sha256": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Polynomial.Pochhammer\n\nopen Polynomial\n\n/-- The generalized binomial polynomial, with value zero for a negative lower index. -/\nprivate noncomputable def boothVraciuBinomial (p : ℚ[X]) (k : ℤ) : ℚ[X] :=\n  if k < 0 then 0\n  else (descPochhammer ℚ k.toNat).comp p * C ((k.toNat.factorial : ℚ)⁻¹)\n\n/-- Equations (10) and (11), with one-based row and column coordinates. -/\nnoncomputable def BoothVraciu37.matrix (K L a₃ ε : ℕ) :\n    Matrix (Fin (2 * L)) (Fin (2 * L)) ℚ[X] :=\n  fun row col =>\n    let i : ℤ := (row.val : ℤ) + 1\n    let j : ℤ := (col.val : ℤ) + 1\n    let ell := j - (2 * (L : ℤ) - a₃ + 1)\n    if j ≤ 2 * (L : ℤ) - a₃ then\n      if i ≤ L then boothVraciuBinomial X (i - j + K)\n      else boothVraciuBinomial X (j - i + L - K)\n    else if i ≤ L then\n      (if ((L : ℤ) - K + i - ell) % 2 = 0 then 1 else -1) *\n        boothVraciuBinomial (X + C (((L : ℤ) - i + ell) : ℚ)) ((a₃ : ℤ) - 1)\n    else\n      (if (i - K - ell + ε) % 2 = 0 then 1 else -1) *\n        boothVraciuBinomial (C ((2 * (L : ℤ) - i + ell) : ℚ)) ((a₃ : ℤ) - 1)\n\n/-- The predicted degree is positive on the domain of equation (12). -/\ndef BoothVraciu37.predictedDegree (K L a₃ : ℕ) : ℕ :=\n  let δ : ℤ := (L : ℤ) - K\n  ((L : ℤ) ^ 2 - (a₃ : ℤ) * δ + max 0 (δ - K + 2 * a₃ - 3)).toNat\n\n/-- Booth and Vraciu, arXiv:2612.00554v1, Conjecture 3.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ K L a₃ ε : ℕ, 1 ≤ K → 1 ≤ a₃ → K + a₃ ≤ L → L ≤ 2 * K → ε ≤ 1 →\n    (BoothVraciu37.matrix K L a₃ ε).det.natDegree = BoothVraciu37.predictedDegree K L a₃\n",
+    "state": "preparing",
+    "target_digest": "3b5f5f422b6f9d17a3910b00071860332e6045b4fd30f649505b70d5f0a114fb"
+  },
+  "target_id": "proposition"
+}
