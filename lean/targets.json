@@ -31,9 +31,9 @@
         ],
         "locator": "§3, p. 20, Conjecture 3.7. The domain is equation (12) on p. 8. The matrix is defined by equations (10) and (11) on p. 7, and the binomial convention is on p. 3.",
         "path": "README.md",
-        "prior_credit": "Booth and Vraciu prove nonvanishing under (12) in Theorem 3.1 and the case a₃ = 1 of the formula in Corollary 4.5. The TrureTuring project registers a refutation at (K,L,a₃,ε) = (5,10,5,0) in the cited Lean declaration.",
-        "revision": "f252bfb019b112593f0563ef19864f47e5354152",
-        "sha256": "d82dc46d675846e8835e2ef8231ab3d551783dbb0901847b41403f12d867fb70"
+        "prior_credit": "Booth and Vraciu prove nonvanishing across the full parameter range and prove the predicted degree when the third parameter is one. Trureturing certifies a counterexample with first and third parameters five, middle parameter ten, and even parity.",
+        "revision": "74f38b18728d13769933894cbe38873cb65001df",
+        "sha256": "c5bbc88b2ac8dfb58c00faca5e2cbcb1f6eaee5b75a13274ef175bbd74c37977"
       },
       "state": "preparing",
       "target_digest": "3b5f5f422b6f9d17a3910b00071860332e6045b4fd30f649505b70d5f0a114fb"
